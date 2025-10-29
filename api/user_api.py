@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from database.userservice import (get_all_or_exact_user_db, create_user_db, add_phone_number_db)
+from database.userservice import (get_all_or_exact_user_db, create_user_db, add_phone_number_db, delete_user_db)
 
 user_router = APIRouter(prefix='/user', tags=["User API"])
 
@@ -17,3 +17,8 @@ async def create_user(username, password):
 async def add_phone_number(user_id, phone_number):
     result = add_phone_number_db(user_id=user_id, new_phone_number=phone_number)
     return {'status': 1, "message": f'Номер телефона {result} добавлен'}
+
+@user_router.post('/delete_user')
+async def delete_user(uid):
+    result = delete_user_db(uid=uid)
+    return {'status': 1, "message": f'Пользователь {result} удален'}

@@ -24,3 +24,10 @@ def add_phone_number_db(user_id, new_phone_number):
     exact_user.phone_number = new_phone_number
     db.commit()
     return True
+
+def delete_user_db(uid):
+    db = next(get_db())
+    exact_user = db.query(User).filter_by(id=uid).first()
+    db.delete(exact_user)
+    db.commit()
+    return True
